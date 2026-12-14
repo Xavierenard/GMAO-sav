@@ -1,0 +1,134 @@
+/* Couleurs COMETE-J.PARIS */
+:root {
+  --bleu: #0055A0;
+  --bleu-fonce: #003D73;
+  --bleu-doux: #E6EEF6;
+  --bordure: #B8CDE3;
+  --jaune: #FFD800;
+  --texte: #1B2430;
+  --gris: #5B6675;
+  --fond: #F5F7FA;
+  --rouge: #C62828;
+  --orange: #E65100;
+  --vert: #2E7D32;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--texte); background: var(--fond); }
+h1 { font-size: 22px; margin: 0; display: flex; gap: 8px; align-items: center; }
+h2 { font-size: 15px; margin: 0 0 12px; color: var(--bleu-fonce); }
+
+.appli { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.menu { background: var(--bleu-fonce); color: #fff; border-top: 4px solid var(--jaune); display: flex; flex-direction: column; padding: 16px 0; }
+.logo { font-weight: 700; letter-spacing: .5px; padding: 0 20px 20px; }
+.logo span { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+.menu nav { display: flex; flex-direction: column; }
+.menu nav a, .menu nav span { padding: 10px 20px; color: #fff; text-decoration: none; }
+.menu nav a.actif { background: var(--bleu); border-left: 4px solid var(--jaune); padding-left: 16px; }
+.menu .bientot { opacity: .45; cursor: default; }
+.utilisateur { margin-top: auto; padding: 0 20px; font-size: 12px; }
+.utilisateur .lien { color: #fff; display: block; padding: 4px 0; }
+main { padding: 24px 32px; }
+
+.entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.filtres { margin-bottom: 12px; }
+button, .bouton, input, select, textarea { font: inherit; }
+button, .bouton { border: 1px solid var(--bordure); background: #fff; border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; color: var(--texte); }
+.primaire { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.primaire:hover { background: var(--bleu-fonce); }
+.primaire:disabled { opacity: .6; }
+.lien { border: 0; background: none; padding: 0 0 0 8px; color: var(--bleu); text-decoration: underline; }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--bordure); border-radius: 6px; background: #fff; }
+
+.liste { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--bordure); }
+.liste th { text-align: left; background: var(--bleu-doux); color: var(--bleu-fonce); padding: 8px 10px; font-weight: 600; }
+.liste td { padding: 8px 10px; border-top: 1px solid var(--bleu-doux); vertical-align: top; }
+.liste tbody tr { cursor: pointer; }
+.liste tbody tr:hover { background: #FAFCFE; }
+.numero { font-weight: 600; white-space: nowrap; }
+.secondaire { color: var(--gris); font-size: 12px; }
+.retard { color: var(--rouge); font-weight: 600; }
+.vide { text-align: center; color: var(--gris); padding: 24px; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #ECEFF3; color: var(--gris); }
+.prio-P1 { background: #FDE7E7; color: var(--rouge); }
+.prio-P2 { background: #FFF0E0; color: var(--orange); }
+.prio-P3 { background: var(--bleu-doux); color: var(--bleu); }
+.prio-P4 { background: #ECEFF3; color: var(--gris); }
+.statut { background: #fff; border: 1px solid var(--bordure); color: var(--bleu-fonce); }
+.couv-SOUS_GARANTIE { background: #E5F3E6; color: var(--vert); }
+.couv-SOUS_CONTRAT { background: var(--bleu-doux); color: var(--bleu); }
+.couv-HORS_GARANTIE { background: #FFF6CC; color: #7A5B00; }
+
+.carte { background: #fff; border: 1px solid var(--bordure); border-radius: 8px; padding: 16px 20px; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grille .large { grid-column: 1 / -1; }
+dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; }
+dt { color: var(--gris); }
+dd { margin: 0; }
+.texte { white-space: pre-wrap; margin: 12px 0 0; }
+.alerte { background: #FFF6CC; border-left: 4px solid var(--jaune); padding: 8px 12px; margin: 12px 0 0; }
+.erreur { color: var(--rouge); }
+
+.formulaire { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.formulaire label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; position: relative; }
+.formulaire .secondaire { font-weight: 400; }
+.choisi { font-weight: 400; padding: 8px 0; }
+.suggestions { list-style: none; margin: 0; padding: 0; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--bordure); border-radius: 6px; z-index: 5; font-weight: 400; }
+.suggestions li { padding: 8px 10px; cursor: pointer; }
+.suggestions li:hover { background: var(--bleu-doux); }
+.priorites { border: 0; padding: 0; display: flex; gap: 8px; }
+.priorites legend { font-weight: 600; margin-bottom: 4px; }
+.priorites .choix { flex-direction: row; padding: 6px 16px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+.priorites .choix input { display: none; }
+.priorites .coche { border-color: currentColor; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.historique { margin: 0; padding-left: 18px; }
+
+.connexion { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bleu-fonce); color: #fff; border-top: 6px solid var(--jaune); }
+
+@media (max-width: 900px) {
+  .appli { grid-template-columns: 1fr; }
+  .grille { grid-template-columns: 1fr; }
+  main { padding: 16px; }
+}
+
+/* Planning */
+.semaine { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.jour { background: #fff; border: 1px solid var(--bordure); border-radius: 8px; min-height: 140px; padding: 8px; }
+.jour h3 { margin: 0 0 6px; font-size: 13px; color: var(--bleu-fonce); text-transform: capitalize; }
+.creneau { border-left: 4px solid var(--bleu); background: var(--bleu-doux); border-radius: 4px; padding: 4px 6px; margin-bottom: 6px; font-size: 12px; }
+.creneau.EN_COURS { border-color: var(--orange); }
+.creneau.TERMINEE { border-color: var(--vert); opacity: .75; }
+.techs { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.techs label { flex-direction: row; font-weight: 400; align-items: center; gap: 6px; }
+.techs input { width: auto; }
+
+/* Terrain (mobile d'abord) */
+.bandeau { background: #FFF6CC; border-left: 4px solid var(--jaune); padding: 8px 12px; margin-bottom: 12px; }
+.bandeau.rouge { background: #FDE7E7; border-color: var(--rouge); }
+.cartes { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+.carte-inter { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--bordure); border-left: 5px solid var(--bleu); border-radius: 8px; padding: 12px 14px; }
+.carte-inter.EN_COURS { border-left-color: var(--orange); }
+.carte-inter.TERMINEE { border-left-color: var(--vert); }
+.gros { padding: 14px 18px; font-size: 16px; width: 100%; }
+.signature { border: 1px dashed var(--bleu); border-radius: 6px; background: #fff; width: 100%; height: 160px; touch-action: none; }
+.photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.photos img { width: 96px; height: 96px; object-fit: cover; border-radius: 6px; border: 1px solid var(--bordure); }
+@media (max-width: 900px) { .semaine { grid-template-columns: 1fr; } }
+
+/* Tableau de bord */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: #fff; border: 1px solid var(--bordure); border-top: 4px solid var(--bleu); border-radius: 8px; padding: 12px 16px; }
+.kpi.alerte-kpi { border-top-color: var(--rouge); }
+.kpi.bon { border-top-color: var(--vert); }
+.kpi .valeur { font-size: 28px; font-weight: 700; color: var(--bleu-fonce); line-height: 1.1; }
+.kpi .titre { color: var(--gris); font-size: 12px; margin-top: 4px; }
+.barres { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding-top: 8px; }
+.barres .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.barres .paire { display: flex; align-items: flex-end; gap: 3px; height: 110px; }
+.barres .b { width: 16px; background: var(--bleu); border-radius: 3px 3px 0 0; min-height: 2px; }
+.barres .b.vert { background: var(--bar, #8FB3D6); }
+.barres .mois { font-size: 11px; color: var(--gris); }
+.ligne-barre { display: grid; grid-template-columns: 150px 1fr 36px; align-items: center; gap: 8px; margin: 4px 0; }
+.ligne-barre .rail { background: var(--bleu-doux); border-radius: 4px; height: 12px; }
+.ligne-barre .rempli { background: var(--bleu); height: 100%; border-radius: 4px; }

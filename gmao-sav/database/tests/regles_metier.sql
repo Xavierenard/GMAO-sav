@@ -1,0 +1,21 @@
+SET search_path TO gmao;
+INSERT INTO utilisateur (nom,prenom,email,role) VALUES ('Ruiz','Vanessa','v@x.fr','ASSISTANTE_SAV'),('Enard','Xavier','x@x.fr','TECHNICIEN');
+INSERT INTO type_equipement (libelle,duree_garantie_mois) VALUES ('Pompe',24);
+INSERT INTO client (code,raison_sociale,siret) VALUES ('C1','Client test','12345678900012');
+INSERT INTO site (client_id,nom) VALUES (1,'Usine A');
+INSERT INTO equipement (site_id,type_equipement_id,reference,designation,numero_serie,date_installation,duree_garantie_mois)
+ VALUES (1,1,'P-100','Pompe','SN1','2025-01-15',24),(1,1,'P-100','Pompe','SN2','2022-01-15',24),(1,1,'P-100','Pompe','SN3','2022-01-15',24);
+INSERT INTO contrat_maintenance (numero,client_id,date_debut,date_fin) VALUES ('CT1',1,'2026-01-01','2027-12-31');
+INSERT INTO contrat_equipement VALUES (1,3);
+SELECT id, date_fin_garantie, (couverture_equipement(id,'2026-12-11')).* FROM equipement ORDER BY id;
+SELECT prochain_numero('FAC',2026), prochain_numero('FAC',2026);
+INSERT INTO article (reference,designation) VALUES ('J1','Joint');
+INSERT INTO mouvement_stock (article_id,type,quantite,prix_unitaire,created_by) VALUES (1,'ENTREE',10,5,1),(1,'ENTREE',10,7,1);
+INSERT INTO mouvement_stock (article_id,type,quantite,created_by) VALUES (1,'SORTIE',4,1);
+SELECT stock_physique, pmp FROM article; SELECT type, prix_unitaire FROM mouvement_stock WHERE type='SORTIE';
+INSERT INTO ticket (numero,client_id,site_id,equipement_id,description,priorite,created_by) VALUES ('SAV-1',1,1,2,'fuite','P2',1);
+INSERT INTO intervention (numero,ticket_id,debut_prevu,fin_prevue,created_by) VALUES ('INT-1',1,now(),now()+interval '2h',1);
+INSERT INTO debourse (type,intervention_id,poste,libelle,quantite,cout_unitaire) VALUES ('REEL',1,'MAIN_OEUVRE','MO',3,45);
+INSERT INTO facture (numero,client_id,intervention_id,statut,date_facture,total_ht,total_ttc,created_by) VALUES ('FAC-2026-00001',1,1,'EMISE','2026-12-11',300,360,1);
+SELECT ca_ht, debourse_reel, marge_brute, taux_marge_pct FROM v_rentabilite_intervention;
+INSERT INTO journal_audit (action,table_cible,enregistrement_id) VALUES ('CREATION','facture',1);
