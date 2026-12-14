@@ -13,20 +13,15 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Application du correctif
-        run: |
-          if [ -d backend/Comete.Gmao.Api ]; then
-            cp -r backend/Comete.Gmao.Api/. gmao-sav/backend/Comete.Gmao.Api/
-          fi
       - name: Compilation du serveur
-        run: dotnet build gmao-sav/backend/Comete.Gmao.Api/Comete.Gmao.Api.csproj -c Release
+        run: dotnet build backend/Comete.Gmao.Api/Comete.Gmao.Api.csproj -c Release
 
   interface:
     name: Interface (React)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: gmao-sav/frontend
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
