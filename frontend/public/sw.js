@@ -3,7 +3,7 @@
 const CACHE = 'gmao-sav-v1';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/logo.png'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/GMAO-sav/', '/GMAO-sav/logo.png'])));
   self.skipWaiting();
 });
 
@@ -20,6 +20,6 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(req)
       .then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); return r; })
-      .catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('/') : Response.error())))
+      .catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('/GMAO-sav/') : Response.error())))
   );
 });

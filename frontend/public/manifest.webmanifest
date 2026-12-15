@@ -1,10 +1,10 @@
 {
   "name": "GMAO SAV COMETE-J.PARIS",
   "short_name": "GMAO SAV",
-  "start_url": "/terrain",
-  "scope": "/",
+  "start_url": "/GMAO-sav/terrain",
+  "scope": "/GMAO-sav/",
   "display": "standalone",
   "background_color": "#003D73",
   "theme_color": "#0055A0",
-  "icons": [{ "src": "/logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+  "icons": [{ "src": "/GMAO-sav/logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
 }

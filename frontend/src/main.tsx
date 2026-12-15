@@ -6,14 +6,22 @@ import { ESSAI, msal } from './auth';
 import App, { AppEssai } from './App';
 import './theme.css';
 
-if ('serviceWorker' in navigator && !ESSAI) navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+const routeSpa = sessionStorage.getItem('gmao-spa-route');
+if (routeSpa) {
+  sessionStorage.removeItem('gmao-spa-route');
+  window.history.replaceState(null, '', `${import.meta.env.BASE_URL}${routeSpa.replace(/^\//, '')}`);
+}
+
+if ('serviceWorker' in navigator && !ESSAI) {
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined);
+}
 
 const racine = () => ReactDOM.createRoot(document.getElementById('root')!);
 
 if (ESSAI) {
   racine().render(
     <React.StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AppEssai />
       </BrowserRouter>
     </React.StrictMode>
@@ -25,7 +33,7 @@ if (ESSAI) {
     racine().render(
       <React.StrictMode>
         <MsalProvider instance={msal}>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <App />
           </BrowserRouter>
         </MsalProvider>
